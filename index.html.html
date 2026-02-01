@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just For You 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff, #ffd9e8);
+    font-family: 'Segoe UI', sans-serif;
+    padding: 15px;
+}
+
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,105,180,0.2);
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+}
+
+h1 {
+    color: #ff5fa2;
+}
+
+p, h3 {
+    color: #444;
+    font-size: 16px;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 12px;
+    width: 140px;
+}
+
+#yesBtn {
+    background: #ff5fa2;
+    color: white;
+}
+
+#noBtn {
+    background: #eee;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    color: #444;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hey Janhavi 🤍</h1>
+
+    <p>So… I just wanted to ask something simple.</p>
+
+    <h3>Can we start over again… maybe as my Valentine? 🤍</h3>
+
+
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😅</button>
+
+    <div id="message">
+
+        <h2>You said yes 🥺🤍</h2>
+
+        <p>
+        You honestly mean a lot to me.  
+        I love how you make everything feel lighter just by being around.
+
+        <br><br>
+
+        Yesterday we couldn’t hug — but we will soon.
+
+        <br><br>
+
+        I really hope things can go back to normal for us,  
+        and we can go out on a cute little date sometime soon —  
+        this time just us… and maybe one of your female friends too  
+        (because I know your parents won’t allow you alone 😅).
+
+        <br><br>
+
+        You deserve softness, happiness, and all the good things.
+
+        <br><br>
+
+        Thank you for staying.  
+        Thank you for choosing me again.
+
+        <br><br>
+
+        <span style="opacity:0.4;">🌷</span>
+        </p>
+
+        <h3>🤍</h3>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+function moveButton() {
+    const container = document.querySelector(".container");
+    const rect = container.getBoundingClientRect();
+
+    const x = Math.random() * (rect.width - 120);
+    const y = Math.random() * (rect.height - 50);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
